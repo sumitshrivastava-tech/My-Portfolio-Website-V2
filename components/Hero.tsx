@@ -33,7 +33,7 @@ export default function Hero() {
           <a href="/#about" className="hover:text-gray-300 transition-colors">About me</a>
           <a href="/#services" className="hover:text-gray-300 transition-colors">Services</a>
           <Link href="/portfolio" className="hover:text-gray-300 transition-colors">Portfolio</Link>
-          <Link href="/research" className="hover:text-gray-300 transition-colors">Research</Link>
+          <Link href="/research" prefetch={false} className="hover:text-gray-300 transition-colors">Research</Link>
           <Link href="/blog" className="hover:text-gray-300 transition-colors">Blog</Link>
           <a href="/#contact" className="bg-white text-black px-8 py-3 rounded-full font-bold hover:bg-gray-200 transition-colors ml-2 shadow-lg">
             CONTACT ME
@@ -57,7 +57,7 @@ export default function Hero() {
           <a href="/#services" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-gray-500 transition-colors">Services</a>
           <Link href="/portfolio" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-gray-500 transition-colors">Portfolio</Link>
           <Link href="/blog" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-gray-500 transition-colors">Blog</Link>
-          <Link href="/research" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-gray-500 transition-colors">Research</Link>
+          <Link href="/research" onClick={() => setIsMobileMenuOpen(false)} prefetch={false} className="hover:text-gray-500 transition-colors">Research</Link>
           <a href="/#contact" onClick={() => setIsMobileMenuOpen(false)} className="bg-black text-white px-10 py-4 rounded-full text-lg mt-4 shadow-lg">
             CONTACT ME
           </a>
