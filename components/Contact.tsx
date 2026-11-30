@@ -84,17 +84,17 @@ export default function Contact() {
                 
                 <div className="flex flex-col gap-2">
                   <label htmlFor="name" className="text-sm font-bold text-gray-400">Name</label>
-                  <input type="text" name="name" required className="bg-black border border-gray-700 rounded-xl px-4 py-3 md:px-5 md:py-3.5 text-white focus:outline-none focus:border-white transition-colors" placeholder="John Doe" />
+                  <input id="name" type="text" name="name" autoComplete="name" required className="bg-black border border-gray-700 rounded-xl px-4 py-3 md:px-5 md:py-3.5 text-white focus:outline-none focus:border-white transition-colors" placeholder="John Doe" />
                 </div>
                 
                 <div className="flex flex-col gap-2">
                   <label htmlFor="email" className="text-sm font-bold text-gray-400">Email</label>
-                  <input type="email" name="email" required className="bg-black border border-gray-700 rounded-xl px-4 py-3 md:px-5 md:py-3.5 text-white focus:outline-none focus:border-white transition-colors" placeholder="john@company.com" />
+                  <input id="email" type="email" name="email" autoComplete="email" required className="bg-black border border-gray-700 rounded-xl px-4 py-3 md:px-5 md:py-3.5 text-white focus:outline-none focus:border-white transition-colors" placeholder="john@company.com" />
                 </div>
                 
                 <div className="flex flex-col gap-2">
                   <label htmlFor="message" className="text-sm font-bold text-gray-400">Message</label>
-                  <textarea name="message" required rows={4} className="bg-black border border-gray-700 rounded-xl px-4 py-3 md:px-5 md:py-3.5 text-white focus:outline-none focus:border-white transition-colors resize-none" placeholder="Tell me about your project..."></textarea>
+                  <textarea id="message" name="message" required rows={4} autoComplete="off" className="bg-black border border-gray-700 rounded-xl px-4 py-3 md:px-5 md:py-3.5 text-white focus:outline-none focus:border-white transition-colors resize-none" placeholder="Tell me about your project..."></textarea>
                 </div>
                 
                 <button type="submit" disabled={isSubmitting} className="bg-white text-black font-bold text-sm px-8 py-4 rounded-full mt-2 hover:bg-gray-200 transition-colors flex items-center justify-center disabled:opacity-50 w-full md:w-auto">
