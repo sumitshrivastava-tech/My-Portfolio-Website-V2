@@ -53,12 +53,12 @@ export default function Hero() {
 
       {/* Mobile Full-Screen Menu Overlay */}
       <div className={`fixed inset-0 bg-white z-40 flex flex-col items-center justify-center gap-8 text-2xl font-black transition-transform duration-300 lg:hidden ${isMobileMenuOpen ? "translate-x-0" : "translate-x-full"}`}>
-          <Link href="/about" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-gray-500 transition-colors">About me</Link>
-          <Link href="/services" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-gray-500 transition-colors">Services</Link>
-          <Link href="/portfolio" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-gray-500 transition-colors">Portfolio</Link>
-          <Link href="/blog" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-gray-500 transition-colors">Blog</Link>
-          <Link href="/research" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-gray-500 transition-colors">Research</Link>
-          <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)} className="bg-black text-white px-10 py-4 rounded-full text-lg mt-4 shadow-lg">
+          <Link href="#about" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-gray-500 transition-colors">About me</Link>
+          <Link href="#services" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-gray-500 transition-colors">Services</Link>
+          <Link href="#portfolio" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-gray-500 transition-colors">Portfolio</Link>
+          <Link href="#blog" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-gray-500 transition-colors">Blog</Link>
+          <Link href="#research" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-gray-500 transition-colors">Research</Link>
+          <Link href="#contact" onClick={() => setIsMobileMenuOpen(false)} className="bg-black text-white px-10 py-4 rounded-full text-lg mt-4 shadow-lg">
             CONTACT ME
           </Link>
       </div>
