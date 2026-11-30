@@ -41,14 +41,14 @@ export default function Contact() {
             </p>
             
             <div className="space-y-6 md:space-y-8">
-              <Link 
+              <a
                 href={process.env.NEXT_PUBLIC_CALENDLY_URL || "#"}
                 target="_blank"
                 className="inline-flex bg-white text-black px-8 py-4 rounded-full text-sm font-bold shadow-lg hover:bg-gray-200 hover:-translate-y-1 transition-all items-center justify-center gap-3 w-full sm:w-max"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
                 Schedule a Free Meeting
-              </Link>
+              </a>
 
               <div className="pt-4 border-t border-gray-800 max-w-md"></div>
 
