@@ -14,7 +14,7 @@ export default function Hero() {
       {/* DESKTOP: The Black Diagonal Background (widened top-left to 44% so all white nav links sit cleanly on black) */}
       <div 
         className="hidden md:block absolute top-0 right-0 w-full h-full bg-black z-0 pointer-events-none"
-        style={{ clipPath: "polygon(44% 0, 100% 0, 100% 100%, 35% 100%)" }}
+        style={{ clipPath: "polygon(49% 0, 100% 0, 100% 100%, 41% 100%)" }}
       ></div>
 
       {/* MOBILE: The Black Bottom Wedge Background */}
