@@ -41,3 +41,50 @@ export default function RootLayout({
     </html>
   );
 }
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://www.sumitshrivastava.me/#person",
+      name: "Sumit Shrivastava",
+      url: "https://www.sumitshrivastava.me",
+      jobTitle: "Freelance Data & AI Consultant",
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "IES IPS Academy Indore",
+      },
+      sameAs: [
+        "https://github.com/sumitshrivastava-tech",
+        "https://www.linkedin.com/in/sumitshrivastava-tech",
+        "https://x.com/sumitshri_",
+        "https://zenodo.org/records/23499684",
+        "https://www.researchgate.net/profile/Sumit-Shrivastava",
+      ],
+      knowsAbout: [
+        "Generative AI",
+        "Retrieval-Augmented Generation (RAG)",
+        "Agentic AI Workflows",
+        "Python",
+        "FastAPI",
+        "AWS",
+        "Cloud Architecture",
+        "Power BI",
+      ],
+    },
+    {
+      "@type": "ProfessionalService",
+      name: "Sumit Shrivastava — Data & AI Consulting",
+      url: "https://www.sumitshrivastava.me",
+      founder: { "@id": "https://www.sumitshrivastava.me/#person" },
+      areaServed: "Worldwide",
+      serviceType: [
+        "AI & LLM Integration",
+        "Backend Engineering",
+        "Data Science & BI",
+        "Cloud Architecture",
+      ],
+    },
+  ],
+};
