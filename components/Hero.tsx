@@ -11,13 +11,13 @@ export default function Hero() {
   return (
     <section className="relative min-h-screen w-full bg-[#E5E5E5] overflow-hidden flex flex-col">
       
-      {/* DESKTOP: The Black Diagonal Background */}
+      {/* DESKTOP: The Black Diagonal Background (widened top-left to 44% so all white nav links sit cleanly on black) */}
       <div 
         className="hidden md:block absolute top-0 right-0 w-full h-full bg-black z-0 pointer-events-none"
-        style={{ clipPath: "polygon(50% 0, 100% 0, 100% 100%, 38% 100%)" }}
+        style={{ clipPath: "polygon(44% 0, 100% 0, 100% 100%, 35% 100%)" }}
       ></div>
 
-      {/* MOBILE: The Black Bottom Wedge Background (Lowered to 20% to avoid icon collision) */}
+      {/* MOBILE: The Black Bottom Wedge Background */}
       <div 
         className="md:hidden absolute bottom-0 left-0 w-full h-[20%] bg-black z-0 pointer-events-none"
         style={{ clipPath: "polygon(0 30%, 100% 0, 100% 100%, 0 100%)" }}
@@ -44,23 +44,27 @@ export default function Hero() {
           <button 
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} 
             aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isMobileMenuOpen}
             className="text-black p-2 focus:outline-none"
           >
             {isMobileMenuOpen ? <FaXmark className="w-8 h-8" /> : <FaBars className="w-8 h-8" />}
           </button>
         </div>
-        </nav>
+      </nav>
 
       {/* Mobile Full-Screen Menu Overlay */}
-      <div className={`fixed inset-0 bg-white z-40 flex flex-col items-center justify-center gap-8 text-2xl font-black transition-transform duration-300 lg:hidden ${isMobileMenuOpen ? "translate-x-0" : "translate-x-full"}`}>
-          <a href="/#about" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-gray-500 transition-colors">About me</a>
-          <a href="/#services" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-gray-500 transition-colors">Services</a>
-          <Link href="/portfolio" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-gray-500 transition-colors">Portfolio</Link>
-          <Link href="/blog" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-gray-500 transition-colors">Blog</Link>
-          <Link href="/research" onClick={() => setIsMobileMenuOpen(false)} prefetch={false} className="hover:text-gray-500 transition-colors">Research</Link>
-          <a href="/#contact" onClick={() => setIsMobileMenuOpen(false)} className="bg-black text-white px-10 py-4 rounded-full text-lg mt-4 shadow-lg">
-            CONTACT ME
-          </a>
+      <div 
+        aria-hidden={!isMobileMenuOpen}
+        className={`fixed inset-0 bg-white text-black z-40 flex flex-col items-center justify-center gap-8 text-2xl font-black transition-transform duration-300 lg:hidden ${isMobileMenuOpen ? "translate-x-0" : "translate-x-full pointer-events-none invisible"}`}
+      >
+        <a href="/#about" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-gray-600 transition-colors">About me</a>
+        <a href="/#services" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-gray-600 transition-colors">Services</a>
+        <Link href="/portfolio" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-gray-600 transition-colors">Portfolio</Link>
+        <Link href="/blog" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-gray-600 transition-colors">Blog</Link>
+        <Link href="/research" onClick={() => setIsMobileMenuOpen(false)} prefetch={false} className="hover:text-gray-600 transition-colors">Research</Link>
+        <a href="/#contact" onClick={() => setIsMobileMenuOpen(false)} className="bg-black text-white px-10 py-4 rounded-full text-lg mt-4 shadow-lg">
+          CONTACT ME
+        </a>
       </div>
 
       {/* Hero Content */}
@@ -70,34 +74,32 @@ export default function Hero() {
           <h1 className="text-[3.5rem] leading-[1.1] sm:text-6xl md:text-[5.5rem] font-extrabold text-black tracking-tight md:leading-[1.05] mb-4 md:mb-5">
             Sumit <br className="hidden md:block"/> Shrivastava
           </h1>
-          {/* Change md:text-gray-500 to md:text-gray-700 */}
-          <p className="text-base md:text-lg text-gray-700 md:text-gray-700 font-semibold max-w-[450px] leading-relaxed mb-8">
+          <p className="text-base md:text-lg text-gray-800 font-semibold max-w-[450px] leading-relaxed mb-8">
             Remote Data & AI Consultant | Building Intelligent Cloud and Backend Solutions for clients worldwide.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 mb-10 w-full sm:w-auto">
-            <Link href="#contact" className="bg-black text-white px-8 py-4 md:py-3.5 rounded-full text-sm font-bold shadow-lg hover:bg-gray-800 hover:-translate-y-1 transition-all flex items-center justify-center text-center leading-tight w-full sm:w-max">
+            <a href="#contact" className="bg-black text-white px-8 py-4 md:py-3.5 rounded-full text-sm font-bold shadow-lg hover:bg-gray-800 hover:-translate-y-1 transition-all flex items-center justify-center text-center leading-tight w-full sm:w-max">
               Let's Discuss Your Project
-            </Link>
-            <Link href="/portfolio" className="bg-transparent border-[2.5px] border-black text-black px-8 py-4 md:py-3.5 rounded-full text-sm font-bold hover:bg-black hover:text-white hover:-translate-y-1 transition-all flex items-center justify-center w-full sm:w-max bg-white md:bg-transparent">
+            </a>
+            <Link href="/portfolio" className="bg-white border-[2.5px] border-black text-black px-8 py-4 md:py-3.5 rounded-full text-sm font-bold hover:bg-black hover:text-white hover:-translate-y-1 transition-all flex items-center justify-center w-full sm:w-max">
               View My Work.
             </Link>
           </div>
 
           <div className="flex gap-3 sm:gap-4 justify-start flex-wrap mb-4 md:mb-0">
-            <Link href="https://drive.google.com/file/d/1scmAQ9k-ZOee6rveKvGb81uTgUCwppgU/view?usp=sharing" target="_blank" className="w-12 h-12 bg-[#E5E5E5] md:bg-white rounded-full shadow-md border border-gray-300 flex items-center justify-center text-black hover:-translate-y-1 transition-all">
+            <a href="https://drive.google.com/file/d/1scmAQ9k-ZOee6rveKvGb81uTgUCwppgU/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="View my CV" className="w-12 h-12 bg-white rounded-full shadow-md border border-gray-300 flex items-center justify-center text-black hover:-translate-y-1 transition-all">
               <span className="font-bold text-lg md:text-xl">CV</span>
-            </Link>
-            <Link href="https://github.com/sumitshrivastava-tech" target="_blank" aria-label="Visit my GitHub profile" className="w-12 h-12 bg-[#E5E5E5] md:bg-white rounded-full shadow-md border border-gray-300 flex items-center justify-center text-black hover:-translate-y-1 transition-all">
+            </a>
+            <a href="https://github.com/sumitshrivastava-tech" target="_blank" rel="noopener noreferrer" aria-label="Visit my GitHub profile" className="w-12 h-12 bg-white rounded-full shadow-md border border-gray-300 flex items-center justify-center text-black hover:-translate-y-1 transition-all">
               <FaGithub className="w-5 h-5" />
-            </Link>
-            <Link href="https://www.linkedin.com/in/sumitshrivastava-tech" target="_blank" aria-label="Visit my LinkedIn profile"
-              className="w-12 h-12 bg-[#E5E5E5] md:bg-white rounded-full shadow-md border border-gray-300 flex items-center justify-center text-black hover:-translate-y-1 transition-all">
+            </a>
+            <a href="https://www.linkedin.com/in/sumitshrivastava-tech" target="_blank" rel="noopener noreferrer" aria-label="Visit my LinkedIn profile" className="w-12 h-12 bg-white rounded-full shadow-md border border-gray-300 flex items-center justify-center text-black hover:-translate-y-1 transition-all">
               <FaLinkedinIn className="w-5 h-5" />
-            </Link>
-            <Link href="https://x.com/sumitshri_" target="_blank" aria-label="Visit my X profile" className="w-12 h-12 bg-[#E5E5E5] md:bg-white rounded-full shadow-md border border-gray-300 flex items-center justify-center text-black hover:-translate-y-1 transition-all">
+            </a>
+            <a href="https://x.com/sumitshri_" target="_blank" rel="noopener noreferrer" aria-label="Visit my X profile" className="w-12 h-12 bg-white rounded-full shadow-md border border-gray-300 flex items-center justify-center text-black hover:-translate-y-1 transition-all">
               <FaXTwitter className="w-5 h-5" />
-            </Link>
+            </a>
           </div>
         </div>
 
