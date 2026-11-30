@@ -19,10 +19,10 @@ export default function About() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 mt-2 mb-4">
-            <Link href="/experience" className="bg-transparent border-[2.5px] border-black text-black px-8 py-3 md:py-2.5 rounded-full text-sm font-bold shadow-sm hover:bg-black hover:text-white hover:-translate-y-1 transition-all flex items-center justify-center w-full sm:w-max min-w-[150px]">
+            <Link href="/#experience" className="bg-transparent border-[2.5px] border-black text-black px-8 py-3 md:py-2.5 rounded-full text-sm font-bold shadow-sm hover:bg-black hover:text-white hover:-translate-y-1 transition-all flex items-center justify-center w-full sm:w-max min-w-[150px]">
               Experience
             </Link>
-            <Link href="/education" className="bg-transparent border-[2.5px] border-black text-black px-8 py-3 md:py-2.5 rounded-full text-sm font-bold shadow-sm hover:bg-black hover:text-white hover:-translate-y-1 transition-all flex items-center justify-center w-full sm:w-max min-w-[150px]">
+            <Link href="/#education" className="bg-transparent border-[2.5px] border-black text-black px-8 py-3 md:py-2.5 rounded-full text-sm font-bold shadow-sm hover:bg-black hover:text-white hover:-translate-y-1 transition-all flex items-center justify-center w-full sm:w-max min-w-[150px]">
               Education
             </Link>
           </div>
