@@ -9,23 +9,17 @@ export default function Hero() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <section className="relative min-h-screen w-full bg-[#E5E5E5] overflow-hidden flex flex-col">
+    <section className="relative min-h-[88vh] md:min-h-screen w-full bg-[#E5E5E5] overflow-hidden flex flex-col">
       
-      {/* DESKTOP: The Black Diagonal Background (widened top-left to 44% so all white nav links sit cleanly on black) */}
+      {/* DESKTOP ONLY: The Black Diagonal Background */}
       <div 
         className="hidden md:block absolute top-0 right-0 w-full h-full bg-black z-0 pointer-events-none"
-        style={{ clipPath: "polygon(49% 0, 100% 0, 100% 100%, 41% 100%)" }}
-      ></div>
-
-      {/* MOBILE: The Black Bottom Wedge Background */}
-      <div 
-        className="md:hidden absolute bottom-0 left-0 w-full h-[20%] bg-black z-0 pointer-events-none"
-        style={{ clipPath: "polygon(0 30%, 100% 0, 100% 100%, 0 100%)" }}
+        style={{ clipPath: "polygon(52% 0, 100% 0, 100% 100%, 44% 100%)" }}
       ></div>
 
       {/* Navigation */}
-      <nav className="relative z-50 flex justify-between items-center px-6 md:px-12 lg:px-20 py-6 md:py-8 w-full max-w-[1920px] mx-auto">
-        <div className="text-3xl font-black tracking-tighter text-black z-50">
+      <nav className="relative z-50 flex justify-between items-center px-5 md:px-12 lg:px-20 py-4 md:py-8 w-full max-w-[1920px] mx-auto">
+        <div className="text-2xl md:text-3xl font-black tracking-tighter text-black z-50">
           <span className="border-b-4 border-black pb-1">SS</span>
         </div>
         
@@ -45,9 +39,9 @@ export default function Hero() {
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} 
             aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={isMobileMenuOpen}
-            className="text-black p-2 focus:outline-none"
+            className="text-black p-1.5 focus:outline-none"
           >
-            {isMobileMenuOpen ? <FaXmark className="w-8 h-8" /> : <FaBars className="w-8 h-8" />}
+            {isMobileMenuOpen ? <FaXmark className="w-7 h-7" /> : <FaBars className="w-7 h-7" />}
           </button>
         </div>
       </nav>
@@ -68,43 +62,45 @@ export default function Hero() {
       </div>
 
       {/* Hero Content */}
-      <div className="relative z-10 flex-grow flex flex-col md:flex-row items-center justify-center md:justify-start max-w-[1920px] mx-auto w-full px-6 md:px-12 lg:px-20 pb-16 md:pb-20 pt-2 md:-mt-16">
-        <div className="w-full md:w-[60%] flex flex-col justify-center z-20 text-left mt-16 md:mt-24">
-          <p className="text-xl md:text-2xl font-bold text-gray-800 mb-2">Hi, I am</p>
-          <h1 className="text-[3.5rem] leading-[1.1] sm:text-6xl md:text-[5.5rem] font-extrabold text-black tracking-tight md:leading-[1.05] mb-4 md:mb-5">
+      <div className="relative z-10 flex-grow flex flex-col md:flex-row items-center justify-center md:justify-start max-w-[1920px] mx-auto w-full px-5 md:px-12 lg:px-20 pb-10 md:pb-20 pt-2 md:-mt-16">
+        <div className="w-full md:w-[60%] flex flex-col justify-center items-center md:items-start text-center md:text-left z-20 mt-4 md:mt-24">
+          <p className="text-lg md:text-2xl font-bold text-gray-800 mb-1.5 md:mb-2">Hi, I am</p>
+          <h1 className="text-[2.75rem] leading-[1.08] sm:text-6xl md:text-[5.5rem] font-extrabold text-black tracking-tight md:leading-[1.05] mb-3 md:mb-5">
             Sumit <br className="hidden md:block"/> Shrivastava
           </h1>
-          <p className="text-base md:text-lg text-gray-800 font-semibold max-w-[450px] leading-relaxed mb-8">
+          <p className="text-sm sm:text-base md:text-lg text-gray-800 font-semibold max-w-[340px] sm:max-w-[450px] leading-relaxed mb-7 md:mb-8">
             Remote Data & AI Consultant | Building Intelligent Cloud and Backend Solutions for clients worldwide.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 mb-10 w-full sm:w-auto">
-            <a href="#contact" className="bg-black text-white px-8 py-4 md:py-3.5 rounded-full text-sm font-bold shadow-lg hover:bg-gray-800 hover:-translate-y-1 transition-all flex items-center justify-center text-center leading-tight w-full sm:w-max">
-              Let's Discuss Your Project
+          {/* CTA Buttons: Side-by-side 2-column row on mobile */}
+          <div className="grid grid-cols-2 sm:flex sm:flex-row gap-2.5 sm:gap-4 mb-7 md:mb-10 w-full max-w-[380px] sm:max-w-none sm:w-auto">
+            <a href="#contact" className="bg-black text-white px-3 sm:px-8 py-3.5 rounded-full text-xs sm:text-sm font-bold shadow-lg hover:bg-gray-800 hover:-translate-y-1 transition-all flex items-center justify-center text-center leading-tight">
+              Let&apos;s Discuss Your Project
             </a>
-            <Link href="/portfolio" className="bg-white border-[2.5px] border-black text-black px-8 py-4 md:py-3.5 rounded-full text-sm font-bold hover:bg-black hover:text-white hover:-translate-y-1 transition-all flex items-center justify-center w-full sm:w-max">
+            <Link href="/portfolio" className="bg-white border-[2px] sm:border-[2.5px] border-black text-black px-3 sm:px-8 py-3.5 rounded-full text-xs sm:text-sm font-bold hover:bg-black hover:text-white hover:-translate-y-1 transition-all flex items-center justify-center text-center leading-tight">
               View My Work.
             </Link>
           </div>
 
-          <div className="flex gap-3 sm:gap-4 justify-start flex-wrap mb-4 md:mb-0">
-            <a href="https://drive.google.com/file/d/1scmAQ9k-ZOee6rveKvGb81uTgUCwppgU/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="View my CV" className="w-12 h-12 bg-white rounded-full shadow-md border border-gray-300 flex items-center justify-center text-black hover:-translate-y-1 transition-all">
-              <span className="font-bold text-lg md:text-xl">CV</span>
+          {/* Social & CV Icons: Centered on mobile, left-aligned on desktop */}
+          <div className="flex gap-3 sm:gap-4 justify-center md:justify-start flex-wrap">
+            <a href="https://drive.google.com/file/d/1scmAQ9k-ZOee6rveKvGb81uTgUCwppgU/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="View my CV" className="w-11 h-11 md:w-12 md:h-12 bg-white rounded-full shadow-md border border-gray-300 flex items-center justify-center text-black hover:-translate-y-1 transition-all">
+              <span className="font-bold text-base md:text-xl">CV</span>
             </a>
-            <a href="https://github.com/sumitshrivastava-tech" target="_blank" rel="noopener noreferrer" aria-label="Visit my GitHub profile" className="w-12 h-12 bg-white rounded-full shadow-md border border-gray-300 flex items-center justify-center text-black hover:-translate-y-1 transition-all">
+            <a href="https://github.com/sumitshrivastava-tech" target="_blank" rel="noopener noreferrer" aria-label="Visit my GitHub profile" className="w-11 h-11 md:w-12 md:h-12 bg-white rounded-full shadow-md border border-gray-300 flex items-center justify-center text-black hover:-translate-y-1 transition-all">
               <FaGithub className="w-5 h-5" />
             </a>
-            <a href="https://www.linkedin.com/in/sumitshrivastava-tech" target="_blank" rel="noopener noreferrer" aria-label="Visit my LinkedIn profile" className="w-12 h-12 bg-white rounded-full shadow-md border border-gray-300 flex items-center justify-center text-black hover:-translate-y-1 transition-all">
+            <a href="https://www.linkedin.com/in/sumitshrivastava-tech" target="_blank" rel="noopener noreferrer" aria-label="Visit my LinkedIn profile" className="w-11 h-11 md:w-12 md:h-12 bg-white rounded-full shadow-md border border-gray-300 flex items-center justify-center text-black hover:-translate-y-1 transition-all">
               <FaLinkedinIn className="w-5 h-5" />
             </a>
-            <a href="https://x.com/sumitshri_" target="_blank" rel="noopener noreferrer" aria-label="Visit my X profile" className="w-12 h-12 bg-white rounded-full shadow-md border border-gray-300 flex items-center justify-center text-black hover:-translate-y-1 transition-all">
+            <a href="https://x.com/sumitshri_" target="_blank" rel="noopener noreferrer" aria-label="Visit my X profile" className="w-11 h-11 md:w-12 md:h-12 bg-white rounded-full shadow-md border border-gray-300 flex items-center justify-center text-black hover:-translate-y-1 transition-all">
               <FaXTwitter className="w-5 h-5" />
             </a>
           </div>
         </div>
 
         {/* Right Side: Portrait Image (HIDDEN ON MOBILE, VISIBLE ON DESKTOP) */}
-        <div className="hidden md:flex absolute bottom-0 right-[12%] w-[35%] max-w-[500px] pointer-events-none justify-center z-10 mt-auto">
+        <div className="hidden md:flex absolute bottom-0 right-[8%] w-[35%] max-w-[500px] pointer-events-none justify-center z-10 mt-auto">
           <Image src="/portfolio_dp.png" alt="Sumit Shrivastava" width={500} height={667} className="object-contain object-bottom w-full h-auto drop-shadow-2xl" priority />
         </div>
       </div>
