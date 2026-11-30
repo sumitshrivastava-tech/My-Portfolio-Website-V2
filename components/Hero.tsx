@@ -9,7 +9,7 @@ export default function Hero() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <section className="relative min-h-[88vh] md:min-h-screen w-full bg-[#E5E5E5] overflow-hidden flex flex-col">
+    <section className="relative min-h-[85vh] md:min-h-screen w-full bg-[#E5E5E5] overflow-hidden flex flex-col">
       
       {/* DESKTOP ONLY: The Black Diagonal Background */}
       <div 
@@ -34,32 +34,47 @@ export default function Hero() {
           </a>
         </div>
 
-        <div className="lg:hidden z-50">
+        {/* Mobile Hamburger + Compact Floating Dropdown */}
+        <div className="lg:hidden relative z-50">
           <button 
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} 
             aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={isMobileMenuOpen}
-            className="text-black p-1.5 focus:outline-none"
+            className="text-black p-2 rounded-xl hover:bg-black/5 transition-colors focus:outline-none"
           >
-            {isMobileMenuOpen ? <FaXmark className="w-7 h-7" /> : <FaBars className="w-7 h-7" />}
+            {isMobileMenuOpen ? <FaXmark className="w-6 h-6" /> : <FaBars className="w-6 h-6" />}
           </button>
+
+          {/* Compact Professional Mobile Dropdown */}
+          <div 
+            aria-hidden={!isMobileMenuOpen}
+            className={`absolute right-0 mt-2 w-56 bg-white/95 backdrop-blur-md text-black rounded-2xl shadow-2xl border border-gray-200 p-2 flex flex-col gap-1 transition-all duration-200 origin-top-right ${
+              isMobileMenuOpen 
+                ? "opacity-100 scale-100 translate-y-0 visible" 
+                : "opacity-0 scale-95 -translate-y-2 pointer-events-none invisible"
+            }`}
+          >
+            <a href="/#about" onClick={() => setIsMobileMenuOpen(false)} className="px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-gray-100 transition-colors">About me</a>
+            <a href="/#services" onClick={() => setIsMobileMenuOpen(false)} className="px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-gray-100 transition-colors">Services</a>
+            <Link href="/portfolio" onClick={() => setIsMobileMenuOpen(false)} className="px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-gray-100 transition-colors">Portfolio</Link>
+            <Link href="/research" onClick={() => setIsMobileMenuOpen(false)} prefetch={false} className="px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-gray-100 transition-colors">Research</Link>
+            <Link href="/blog" onClick={() => setIsMobileMenuOpen(false)} className="px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-gray-100 transition-colors">Blog</Link>
+            <div className="h-px bg-gray-200 my-1"></div>
+            <a href="/#contact" onClick={() => setIsMobileMenuOpen(false)} className="bg-black text-white text-center px-4 py-2.5 rounded-xl text-xs font-extrabold tracking-wide hover:bg-gray-800 transition-colors">
+              CONTACT ME
+            </a>
+          </div>
         </div>
       </nav>
 
-      {/* Mobile Full-Screen Menu Overlay */}
-      <div 
-        aria-hidden={!isMobileMenuOpen}
-        className={`fixed inset-0 bg-white text-black z-40 flex flex-col items-center justify-center gap-8 text-2xl font-black transition-transform duration-300 lg:hidden ${isMobileMenuOpen ? "translate-x-0" : "translate-x-full pointer-events-none invisible"}`}
-      >
-        <a href="/#about" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-gray-600 transition-colors">About me</a>
-        <a href="/#services" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-gray-600 transition-colors">Services</a>
-        <Link href="/portfolio" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-gray-600 transition-colors">Portfolio</Link>
-        <Link href="/blog" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-gray-600 transition-colors">Blog</Link>
-        <Link href="/research" onClick={() => setIsMobileMenuOpen(false)} prefetch={false} className="hover:text-gray-600 transition-colors">Research</Link>
-        <a href="/#contact" onClick={() => setIsMobileMenuOpen(false)} className="bg-black text-white px-10 py-4 rounded-full text-lg mt-4 shadow-lg">
-          CONTACT ME
-        </a>
-      </div>
+      {/* Backdrop to close dropdown when tapping outside */}
+      {isMobileMenuOpen && (
+        <div 
+          onClick={() => setIsMobileMenuOpen(false)} 
+          className="fixed inset-0 z-40 lg:hidden"
+          aria-hidden="true"
+        />
+      )}
 
       {/* Hero Content */}
       <div className="relative z-10 flex-grow flex flex-col md:flex-row items-center justify-center md:justify-start max-w-[1920px] mx-auto w-full px-5 md:px-12 lg:px-20 pb-10 md:pb-20 pt-2 md:-mt-16">
@@ -72,7 +87,6 @@ export default function Hero() {
             Remote Data & AI Consultant | Building Intelligent Cloud and Backend Solutions for clients worldwide.
           </p>
 
-          {/* CTA Buttons: Side-by-side 2-column row on mobile */}
           <div className="grid grid-cols-2 sm:flex sm:flex-row gap-2.5 sm:gap-4 mb-7 md:mb-10 w-full max-w-[380px] sm:max-w-none sm:w-auto">
             <a href="#contact" className="bg-black text-white px-3 sm:px-8 py-3.5 rounded-full text-xs sm:text-sm font-bold shadow-lg hover:bg-gray-800 hover:-translate-y-1 transition-all flex items-center justify-center text-center leading-tight">
               Let&apos;s Discuss Your Project
@@ -82,7 +96,6 @@ export default function Hero() {
             </Link>
           </div>
 
-          {/* Social & CV Icons: Centered on mobile, left-aligned on desktop */}
           <div className="flex gap-3 sm:gap-4 justify-center md:justify-start flex-wrap">
             <a href="https://drive.google.com/file/d/1scmAQ9k-ZOee6rveKvGb81uTgUCwppgU/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="View my CV" className="w-11 h-11 md:w-12 md:h-12 bg-white rounded-full shadow-md border border-gray-300 flex items-center justify-center text-black hover:-translate-y-1 transition-all">
               <span className="font-bold text-base md:text-xl">CV</span>
